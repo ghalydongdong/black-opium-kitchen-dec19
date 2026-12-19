@@ -13,9 +13,16 @@ TEXT = (
 "Keep away from eyes, flame, kids; do not ingest; label date and ingredients. "
 "Expect coffee-vanilla first, white flowers in the middle, patchouli-cedar last—warm, sweet, close to skin."
 )
+def build_text():
+    text = TEXT.strip()
+    for note in ("coffee", "vanilla", "jasmine", "patchouli", "cedar"):
+        assert note in text.lower(), note
+    assert "14 days" in text and "patch-test" in text
+    assert len(text) <= 1000, len(text)
+    return text
 def emit():
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(TEXT, encoding="utf-8")
+    out.write_text(build_text(), encoding="utf-8")
 if __name__ == "__main__":
     emit()
